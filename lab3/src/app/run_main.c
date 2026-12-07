@@ -2,8 +2,8 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-#include "app.h"
 #include "app/internal.h"
+#include "app.h"
 #include "counter.h"
 #include "leader.h"
 #include "logger.h"

@@ -8,7 +8,7 @@ typedef struct {
     int64_t value;
 } counter_mem_t;
 
-extern counter_mem_t *g_counter_mem;
+extern counter_mem_t *g_counter_shm;
 
 bool counter_lock(void);
 void counter_unlock(void);

@@ -6,10 +6,10 @@
 #include "counter.h"
 #include "internal.h"
 
-#define SHM_NAME "/counter_shm"
-#define SEM_NAME "/counter_sem"
+#define SHM_NAME "/lab3_counter_shm"
+#define SEM_NAME "/lab3_counter_sem"
 
-counter_mem_t *g_counter_mem = NULL;
+counter_mem_t *g_counter_shm = NULL;
 sem_t *g_counter_sem = SEM_FAILED;
 
 bool counter_open(void) {
@@ -57,7 +57,7 @@ bool counter_open(void) {
         return false;
     }
 
-    g_counter_mem = (counter_mem_t *)ptr;
+    g_counter_shm = (counter_mem_t *)ptr;
     counter_unlock();
     
     return true;

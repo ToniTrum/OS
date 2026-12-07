@@ -1,10 +1,10 @@
 #include "counter.h"
 #include "internal.h"
 
-#define SHM_NAME   "Local\\counter_shm"
-#define MUTEX_NAME "Local\\counter_mutex"
+#define SHM_NAME   "Local\\lab3_counter_shm"
+#define MUTEX_NAME "Local\\lab3_counter_mutex"
 
-counter_mem_t *g_counter_mem = NULL;
+counter_mem_t *g_counter_shm = NULL;
 HANDLE g_counter_mutex = NULL;
 HANDLE g_counter_map = NULL;
 
@@ -37,14 +37,14 @@ bool counter_open(void) {
         return false;
     }
 
-    g_counter_mem = (counter_mem_t *)MapViewOfFile(
+    g_counter_shm = (counter_mem_t *)MapViewOfFile(
         g_counter_map,
         FILE_MAP_ALL_ACCESS,
         0,
         0,
         sizeof(counter_mem_t)
     );
-    if (!g_counter_mem) {
+    if (!g_counter_shm) {
         CloseHandle(g_counter_map);
         g_counter_map = NULL;
         counter_unlock();

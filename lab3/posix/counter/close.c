@@ -5,9 +5,9 @@
 #include "internal.h"
 
 void counter_close(void) {
-    if (g_counter_mem) {
-        munmap(g_counter_mem, sizeof(counter_mem_t));
-        g_counter_mem = NULL;
+    if (g_counter_shm) {
+        munmap(g_counter_shm, sizeof(counter_mem_t));
+        g_counter_shm = NULL;
     }
 
     if (g_counter_sem != SEM_FAILED) {

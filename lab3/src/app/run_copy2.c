@@ -13,7 +13,8 @@ int app_run_copy2(void) {
         thread_sleep_ms(2000);
         counter_div(2);
         counter_close();
-    } else {
+    } 
+    else {
         logger_write_error(NAME, "failed to open shared counter");
     }
 

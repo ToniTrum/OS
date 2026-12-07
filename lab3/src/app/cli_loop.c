@@ -19,15 +19,16 @@ void app_cli_loop(void) {
             continue;
         }
 
-        if (strcmp(buf, "q") == 0 || strcmp(buf, "quit") == 0) {
+        if (strcmp(buf, "q") == 0) {
             break;
         }
 
-        if (strcmp(buf, "g") == 0 || strcmp(buf, "get") == 0) {
+        if (strcmp(buf, "g") == 0) {
             int64_t val = 0;
             if (counter_get(&val)) {
                 printf("Current counter: %" PRId64 "\n", val);
             }
+            
             continue;
         }
 
@@ -38,7 +39,8 @@ void app_cli_loop(void) {
             if (counter_set((int64_t)parsed)) {
                 printf("Counter set to %" PRId64 "\n", (int64_t)parsed);
             }
-        } else {
+        }
+        else {
             printf("Unknown command. Enter an <number>, 'g', or 'q'.\n");
         }
     }

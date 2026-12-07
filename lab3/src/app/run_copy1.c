@@ -10,7 +10,8 @@ int app_run_copy1(void) {
     if (counter_open()) {
         counter_add(10);
         counter_close();
-    } else {
+    } 
+    else {
         logger_write_error(NAME, "failed to open shared counter");
     }
 

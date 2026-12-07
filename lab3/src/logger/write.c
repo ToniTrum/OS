@@ -1,8 +1,8 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-#include "clock.h"
 #include "logger/internal.h"
+#include "clock.h"
 #include "process.h"
 
 bool logger_write(const char *fmt, ...) {

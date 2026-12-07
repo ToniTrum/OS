@@ -1,4 +1,5 @@
 #include <errno.h>
+
 #include "internal.h"
 
 bool counter_lock(void) {
