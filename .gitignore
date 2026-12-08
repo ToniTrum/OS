@@ -3,3 +3,4 @@ build/
 build-win/
 .clangd
 app.log
+test_logs/

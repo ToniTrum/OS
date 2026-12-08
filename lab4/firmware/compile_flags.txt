@@ -1,0 +1,8 @@
+--target=arm-none-eabi
+-mcpu=cortex-m3
+-mthumb
+-std=c11
+-DSTM32F1
+-Ilibopencm3/include
+-isystem
+/usr/arm-none-eabi/include
