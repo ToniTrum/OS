@@ -1,6 +1,9 @@
 .cache/
+.clangd
+
 build/
 build-win/
-.clangd
-app.log
-test_logs/
+
+lab3/app.log
+lab4/host/logs/*
+lab5/data/*
